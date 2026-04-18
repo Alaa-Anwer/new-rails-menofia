@@ -2,10 +2,8 @@
 
 one:
   name: MyString
-  dob: 2026-04-17
-  phone: 1
+  email: MyString
 
 two:
   name: MyString
-  dob: 2026-04-17
-  phone: 1
+  email: MyString

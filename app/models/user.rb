@@ -1,5 +1,6 @@
 class User < ApplicationRecord
- validates :name, :dob, :email, :phone, :address, presence: true
- validates :email, uniqueness: true
- validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }
+    has_many :posts, dependent: :destroy
+    has_many :created_posts, class_name: "Post", foreign_key: "creator_id", inverse_of: :creator, dependent: :nullify
+    has_many :post_editors, dependent: :destroy
+    has_many :edited_posts, through: :post_editors, source: :post
 end
